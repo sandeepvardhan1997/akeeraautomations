@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Akeera Analytics — dashboard</title>
+<meta name="theme-color" content="#0A0E1C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0E1C'/%3E%3Cpath d='M7 22l5-8 5 5 8-11' fill='none' stroke='%238B95FA' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E1C; --bg-2:#0F1428; --card:#141A33; --card-2:#19203C;
+  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.18);
+  --txt:#EAECF7; --dim:#A6ACC9; --dim-2:#848BAC;
+  --acc:#8B95FA; --acc-2:#5DD6C0; --warn:#E0A33C;
+  --display:'Space Grotesk',system-ui,sans-serif;
+  --text:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--text);font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.025em;margin:0}
+.shell{max-width:1180px;margin:0 auto;padding:0 20px}
+
+.top{border-bottom:1px solid var(--line);background:var(--bg-2);position:sticky;top:0;z-index:10}
+.top-in{max-width:1180px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-size:19px;flex:1;min-width:160px}
+.top h1 em{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);display:block;margin-bottom:3px}
+.seg{display:flex;border:1px solid var(--line-2);border-radius:7px;overflow:hidden}
+.seg button{background:transparent;border:0;color:var(--dim);font:inherit;font-family:var(--mono);font-size:12px;padding:8px 13px;cursor:pointer;border-right:1px solid var(--line-2)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--acc);color:#10132B;font-weight:700}
+.btn{background:transparent;border:1px solid var(--line-2);color:var(--txt);font:inherit;font-size:13px;padding:8px 14px;border-radius:7px;cursor:pointer}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn-p{background:var(--acc);border-color:var(--acc);color:#10132B;font-weight:600}
+
+.setup{max-width:560px;margin:70px auto;padding:30px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.setup h2{font-size:1.3rem;margin-bottom:10px}
+.setup p{color:var(--dim);font-size:14.5px}
+.setup label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim-2);margin:18px 0 7px}
+.setup input{width:100%;font:inherit;font-size:15px;color:var(--txt);background:var(--bg);border:1px solid var(--line-2);border-radius:8px;padding:12px}
+.setup input:focus{border-color:var(--acc);outline:none}
+.setup .btn{margin-top:22px;width:100%;padding:13px}
+
+.msg{margin:22px 20px;padding:14px 18px;border-radius:10px;font-size:14.5px;max-width:1140px;margin-left:auto;margin-right:auto}
+.msg.err{background:rgba(224,163,60,.1);border:1px solid rgba(224,163,60,.5)}
+.msg.wait{background:var(--card);border:1px solid var(--line);color:var(--dim)}
+
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px}
+.kpi i{display:block;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim-2);margin-bottom:10px}
+.kpi b{display:block;font-family:var(--mono);font-size:1.85rem;font-weight:700;letter-spacing:-.03em;line-height:1}
+.kpi b.a{color:var(--acc)}
+.kpi b.g{color:var(--acc-2)}
+.kpi s{display:block;text-decoration:none;font-size:12.5px;color:var(--dim-2);margin-top:8px}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin-top:20px}
+.panel h3{font-size:1.02rem;margin-bottom:4px}
+.panel .sub{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim-2);margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}}
+
+.bars{list-style:none;margin:0;padding:0}
+.bars li{margin-bottom:13px}
+.bars li:last-child{margin-bottom:0}
+.bars .r{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:6px}
+.bars .r span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dim)}
+.bars .r b{font-family:var(--mono);font-size:13px;font-weight:600;flex:0 0 auto}
+.bars .t{height:6px;background:var(--bg);border-radius:4px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.bars.alt .t i{background:var(--acc-2)}
+.empty{color:var(--dim-2);font-size:14px;font-style:italic}
+
+svg.chart{width:100%;height:230px;display:block;overflow:visible}
+.legend{display:flex;gap:18px;font-family:var(--mono);font-size:11.5px;color:var(--dim-2);margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+.foot{color:var(--dim-2);font-family:var(--mono);font-size:11.5px;padding:34px 0 40px;text-align:center}
+.foot a{color:var(--dim-2)}
+</style>
+</head>
+<body>
+
+<!-- ======= SETUP (pehli baar) ======= -->
+<div class="setup" id="setup" style="display:none">
+  <h2>Dashboard jodo</h2>
+  <p>Ye do cheezein ek baar daalni hain. Ye sirf is browser me save hoti hain — website ke code me kahin nahi jaatin, isliye page public ho tab bhi data surakshit hai.</p>
+  <label for="ep">Apps Script Web app URL</label>
+  <input id="ep" type="url" placeholder="https://script.google.com/macros/s/..../exec" autocomplete="off">
+  <label for="kk">Secret key</label>
+  <input id="kk" type="password" placeholder="jo aapne .gs file me likha tha" autocomplete="off">
+  <button class="btn btn-p" id="saveBtn">Save and open dashboard</button>
+</div>
+
+<!-- ======= DASHBOARD ======= -->
+<div id="app" style="display:none">
+  <div class="top">
+    <div class="top-in">
+      <h1><em>Akeera Analytics</em>Website dashboard</h1>
+      <div class="seg" id="range">
+        <button data-d="7">7 days</button>
+        <button data-d="30" class="on">30 days</button>
+        <button data-d="90">90 days</button>
+        <button data-d="365">1 year</button>
+      </div>
+      <button class="btn" id="refresh">Refresh</button>
+      <button class="btn" id="forget">Disconnect</button>
+    </div>
+  </div>
+
+  <div id="msg"></div>
+
+  <div class="shell" id="body" style="display:none">
+
+    <div class="kpis">
+      <div class="kpi"><i>Visitors</i><b class="a" id="k-vis">0</b><s id="k-new">—</s></div>
+      <div class="kpi"><i>Page views</i><b id="k-views">0</b><s id="k-vpv">—</s></div>
+      <div class="kpi"><i>Visits</i><b id="k-sess">0</b><s>sessions</s></div>
+      <div class="kpi"><i>Avg time on page</i><b class="g" id="k-time">0s</b><s>per page view</s></div>
+      <div class="kpi"><i>Avg scroll depth</i><b id="k-scroll">0%</b><s>how far they read</s></div>
+    </div>
+
+    <div class="panel">
+      <h3>Traffic over time</h3>
+      <p class="sub" id="chart-sub">—</p>
+      <svg class="chart" id="chart" preserveAspectRatio="none"></svg>
+      <div class="legend">
+        <span><i style="background:#8B95FA"></i>Visitors</span>
+        <span><i style="background:#5DD6C0"></i>Page views</span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel" style="margin-top:0">
+        <h3>Most visited pages</h3>
+        <p class="sub">page views</p>
+        <ul class="bars" id="pages"></ul>
+      </div>
+      <div class="panel" style="margin-top:0">
+        <h3>Where visitors came from</h3>
+        <p class="sub">referrer</p>
+        <ul class="bars alt" id="sources"></ul>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div class="panel" style="margin-top:0">
+        <h3>Device</h3><p class="sub">phone vs computer</p>
+        <ul class="bars" id="devices"></ul>
+      </div>
+      <div class="panel" style="margin-top:0">
+        <h3>Channel</h3><p class="sub">how they found you</p>
+        <ul class="bars alt" id="stypes"></ul>
+      </div>
+      <div class="panel" style="margin-top:0">
+        <h3>Region</h3><p class="sub">from browser time zone</p>
+        <ul class="bars" id="countries"></ul>
+      </div>
+    </div>
+
+    <p class="foot">
+      Data aapki apni Google Sheet se. Koi IP, naam ya number save nahi hota.<br>
+      <span id="gen"></span>
+    </p>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var LS_EP='ak_dash_ep', LS_K='ak_dash_k';
+  var $=function(id){return document.getElementById(id)};
+  var days=30, ep=null, key=null;
+
+  function get(k){ try{return localStorage.getItem(k)}catch(e){return null} }
+  function set(k,v){ try{localStorage.setItem(k,v)}catch(e){} }
+  function del(k){ try{localStorage.removeItem(k)}catch(e){} }
+
+  function showSetup(){ $('setup').style.display='block'; $('app').style.display='none'; }
+  function showApp(){ $('setup').style.display='none'; $('app').style.display='block'; }
+
+  $('saveBtn').addEventListener('click', function(){
+    var e=$('ep').value.trim(), k=$('kk').value.trim();
+    if(e.indexOf('http')!==0 || !k){ alert('Dono cheezein sahi se daalo.'); return; }
+    set(LS_EP,e); set(LS_K,k); ep=e; key=k; showApp(); load();
+  });
+
+  $('forget').addEventListener('click', function(){
+    if(!confirm('Is browser se URL aur key hata dein?')) return;
+    del(LS_EP); del(LS_K); location.reload();
+  });
+
+  $('refresh').addEventListener('click', load);
+
+  Array.prototype.forEach.call($('range').children, function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call($('range').children,function(x){x.className=''});
+      b.className='on'; days=Number(b.dataset.d); load();
+    });
+  });
+
+  function msg(text, kind){
+    $('msg').innerHTML = text ? '<div class="msg '+(kind||'wait')+'">'+text+'</div>' : '';
+  }
+
+  function nfmt(n){ return Number(n||0).toLocaleString('en-IN'); }
+  function tfmt(s){
+    s=Number(s)||0;
+    if(s<60) return s+'s';
+    return Math.floor(s/60)+'m '+(s%60)+'s';
+  }
+  function region(tz){
+    if(!tz) return 'Unknown';
+    var p=String(tz).split('/');
+    return (p[p.length-1]||tz).replace(/_/g,' ');
+  }
+
+  function bars(elId, list, fmtName){
+    var el=$(elId);
+    if(!list || !list.length){ el.innerHTML='<li class="empty">Abhi koi data nahi</li>'; return; }
+    var max=list[0].n||1;
+    el.innerHTML = list.map(function(r){
+      var nm = fmtName ? fmtName(r.name) : r.name;
+      return '<li><div class="r"><span title="'+String(r.name).replace(/"/g,'')+'">'+
+        nm+'</span><b>'+nfmt(r.n)+'</b></div>'+
+        '<div class="t"><i style="width:'+Math.max(2,Math.round(r.n/max*100))+'%"></i></div></li>';
+    }).join('');
+  }
+
+  function chart(series){
+    var svg=$('chart');
+    svg.innerHTML='';
+    if(!series || series.length<2){ $('chart-sub').textContent='data kam hai'; return; }
+    var W=1000, H=230, pad=26;
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    var maxV=1;
+    series.forEach(function(d){ maxV=Math.max(maxV,d.views,d.visitors); });
+    var xs=function(i){ return pad + i*((W-pad*2)/(series.length-1)); };
+    var ys=function(v){ return H-pad - (v/maxV)*(H-pad*2); };
+
+    var NS='http://www.w3.org/2000/svg';
+    function add(tag,attrs){
+      var e=document.createElementNS(NS,tag);
+      for(var k in attrs) e.setAttribute(k,attrs[k]);
+      svg.appendChild(e); return e;
+    }
+    // grid
+    for(var g=0; g<=3; g++){
+      var y=pad + g*((H-pad*2)/3);
+      add('line',{x1:pad,y1:y,x2:W-pad,y2:y,stroke:'rgba(255,255,255,.07)','stroke-width':1});
+    }
+    function path(keyName,color,fill){
+      var d=series.map(function(p,i){ return (i?'L':'M')+xs(i)+' '+ys(p[keyName]); }).join(' ');
+      if(fill){
+        add('path',{d:d+' L'+xs(series.length-1)+' '+(H-pad)+' L'+xs(0)+' '+(H-pad)+' Z',
+          fill:color,opacity:.12,stroke:'none'});
+      }
+      add('path',{d:d,fill:'none',stroke:color,'stroke-width':2.2,'stroke-linejoin':'round','stroke-linecap':'round'});
+    }
+    path('views','#5DD6C0',true);
+    path('visitors','#8B95FA',true);
+    // labels
+    add('text',{x:pad,y:H-6,fill:'#848BAC','font-size':'13','font-family':'JetBrains Mono, monospace'})
+      .textContent = series[0].d;
+    var t2=add('text',{x:W-pad,y:H-6,fill:'#848BAC','font-size':'13','text-anchor':'end','font-family':'JetBrains Mono, monospace'});
+    t2.textContent = series[series.length-1].d;
+    var t3=add('text',{x:pad,y:pad-8,fill:'#848BAC','font-size':'13','font-family':'JetBrains Mono, monospace'});
+    t3.textContent = 'peak ' + maxV;
+    $('chart-sub').textContent = series.length + ' days';
+  }
+
+  function load(){
+    if(!ep||!key) return;
+    msg('Loading…','wait');
+    $('body').style.display='none';
+    var url = ep + (ep.indexOf('?')<0?'?':'&') + 'k=' + encodeURIComponent(key) + '&days=' + days;
+    fetch(url, {method:'GET'})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(!d || !d.ok){
+          msg('Data nahi mila. '+(d && d.error==='bad key'
+            ? 'Secret key galat hai — "Disconnect" dabake dobara daalo.'
+            : 'URL check karo, aur dekho ki deployment "Anyone" access pe hai.'),'err');
+          return;
+        }
+        msg('');
+        $('body').style.display='block';
+        var t=d.totals||{};
+        $('k-vis').textContent   = nfmt(t.visitors);
+        $('k-new').textContent   = nfmt(t.newVisitors)+' pehli baar aaye';
+        $('k-views').textContent = nfmt(t.views);
+        $('k-vpv').textContent   = (t.viewsPerVisitor||0)+' pages per visitor';
+        $('k-sess').textContent  = nfmt(t.sessions);
+        $('k-time').textContent  = tfmt(t.avgSeconds);
+        $('k-scroll').textContent= (t.avgScroll||0)+'%';
+
+        chart(d.series||[]);
+        bars('pages',     d.pages);
+        bars('sources',   d.sources);
+        bars('devices',   d.devices);
+        bars('stypes',    d.sourceTypes);
+        bars('countries', d.countries, region);
+
+        $('gen').textContent = 'Updated ' + new Date().toLocaleString('en-IN');
+        if(d.empty) msg('Abhi tak koi visit record nahi hui. Tracker lagne ke baad apni site ek baar kholo.','wait');
+      })
+      .catch(function(){
+        msg('Connect nahi ho paya. Internet check karo, aur dekho ki Web app URL sahi hai.','err');
+      });
+  }
+
+  ep=get(LS_EP); key=get(LS_K);
+  if(ep&&key){ showApp(); load(); } else { showSetup(); }
+})();
+</script>
+</body>
+</html>
