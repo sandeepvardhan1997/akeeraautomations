@@ -14,7 +14,7 @@
 (function () {
   'use strict';
 
-  var ENDPOINT = 'https://script.googleusercontent.com/a/macros/akeeraautomations.com/echo?user_content_key=AYwcFuoUUS9tVdHaVynHCGhcR1R3TyfwOpNxFRfRNTgRHHS-c_V8MwtXdtoT9HyHPIa-mQ_oUBUQyuTpou-Dhi_BGeEEKpmt4aCBIQ9kuVTyhFtITVCQziBgf9Z3zsCxYfvLbIq2iy9FdxvjjUyeo2jW4MFd3Awy7LiXEi1umN_T4eA1ACv-ybfKGm1dBz1u8jinlb5oLemzAFSVSC2Gy9mGxrmuHM_K9CNpdK-iJDz3GeInpOvfsilNFgtxyp5zmhs1nMPYSm1vgX89IvxMAWl3upFPgIEnJRXYZB5zyHu55NI2gutjNdfM7C-KSGhpOQ&lib=Mzy0VrABGLyeSz4MRs9tzA-EQYrSa__M5';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwO8TybtxB_l5dTjv0X0PLwMLco2u9OXv4ixDZM0BUDCooqoWLv2uvU4smjgWuS-Dfb2g/exec';
   var KEY      = 'meranamesandeephai1008202619971996';
 
   /* --- respect karo: DNT on hai ya user ne opt out kiya hai --- */
