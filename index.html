@@ -394,6 +394,27 @@ h1,h2,h3{letter-spacing:-.03em}
 .lead-mock .sc.warm{background:#FDF1D9;color:#B7791F}
 .lead-mock .wa-b{display:inline-block;background:#1FA855;color:#fff;border-radius:.4em;padding:.25em .55em;font-size:.82em;font-weight:600;margin-top:.3em}
 .leads-note{font-size:14px;color:var(--dim-2);margin:18px 0 0}
+
+/* ===== In person — asli photos ===== */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+@media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.pgrid{gap:12px}}
+.pshot{margin:0}
+.pshot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;
+ border:1px solid var(--line);background:var(--card-2)}
+.pshot figcaption{font-size:13.5px;line-height:1.5;color:var(--dim-2);margin-top:11px}
+.pshot figcaption b{display:block;font-family:var(--text);font-weight:600;color:var(--txt);
+ font-size:14px;margin-bottom:2px;letter-spacing:0}
+@media(max-width:480px){.pshot figcaption{font-size:12.5px}.pshot figcaption b{font-size:13px}}
+.vids{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.vidlink{display:inline-flex;align-items:center;gap:12px;background:var(--card);
+ border:1px solid var(--line-2);border-radius:9px;padding:13px 18px;text-decoration:none;
+ color:var(--txt);font-size:15px;transition:border-color .2s,transform .12s}
+.vidlink:hover{border-color:var(--acc)}
+.vidlink:active{transform:translateY(1px)}
+.vidlink svg{width:19px;height:19px;color:var(--acc);flex:0 0 auto}
+.vidlink em{display:block;font-style:normal;font-family:var(--mono);font-size:11px;
+ color:var(--dim-2);margin-top:3px;letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -886,6 +907,77 @@ h1,h2,h3{letter-spacing:-.03em}
   </div>
 </section>
 
+<!-- IN PERSON (dark) — asli photos, trust ke liye -->
+<div class="dark">
+<section class="sec" id="inperson">
+  <div class="shell">
+    <div class="sec-head rv">
+      <span class="eyebrow">In person</span>
+      <h2>There is one person behind all of this</h2>
+      <p>Not an agency and not a reseller. The same person who writes the code stands in front of a classroom teaching it, and sits in the audience learning the next thing. Some of that work, away from the screen.</p>
+    </div>
+
+    <div class="pgrid rv d1">
+      <figure class="pshot">
+        <img src="assets/ak-talk.jpg" width="700" height="525" loading="lazy"
+             alt="Sandeep Bardhan speaking with a microphone to a seated audience at a community meet-up">
+        <figcaption><b>Speaking on AI and data science</b>Microsoft Power BI Club meet-up, Masters' Union, Gurugram</figcaption>
+      </figure>
+      <figure class="pshot">
+        <img src="assets/ak-audience.jpg" width="700" height="525" loading="lazy"
+             alt="A full hall of attendees at the Power BI Club community event">
+        <figcaption><b>The room that day</b>A community event, not a paid stage</figcaption>
+      </figure>
+      <figure class="pshot">
+        <img src="assets/ak-iit-delhi.jpg" width="573" height="429" loading="lazy"
+             alt="Sandeep Bardhan outside the Indian Institute of Technology Delhi building">
+        <figcaption><b>Shortlisted at IIT Delhi</b>Invited to the hackathon after the idea was selected</figcaption>
+      </figure>
+      <figure class="pshot">
+        <img src="assets/ak-google.jpg" width="700" height="525" loading="lazy"
+             alt="Sandeep Bardhan outside a Google office building">
+        <figcaption><b>Selected for a Google developer event</b>Keeping up with what is actually shipping</figcaption>
+      </figure>
+
+      <figure class="pshot">
+        <img src="assets/ak-google-event.jpg" width="700" height="525" loading="lazy"
+             alt="Sandeep Bardhan wearing a guest badge inside a developer session, slides visible behind">
+        <figcaption><b>Inside the session</b>Gemma and the Vision API, on the day</figcaption>
+      </figure>
+      <figure class="pshot">
+        <img src="assets/ak-training-excel.jpg" width="700" height="525" loading="lazy"
+             alt="A school computer class watching an Excel scenario summary on a projector screen">
+        <figcaption><b>Teaching Excel scenario analysis</b>The same tool your reports will run on</figcaption>
+      </figure>
+      <figure class="pshot">
+        <img src="assets/ak-training-class.jpg" width="700" height="525" loading="lazy"
+             alt="A school classroom of students facing a projector during a digital skills session">
+        <figcaption><b>A digital skills class</b>One of the school sessions run with PC Boudh</figcaption>
+      </figure>
+      <figure class="pshot">
+        <img src="assets/ak-training-library.jpg" width="700" height="525" loading="lazy"
+             alt="Students in a school library watching a screen during a digital literacy session">
+        <figcaption><b>Digital literacy in a school library</b>Over a thousand young people, across seven years</figcaption>
+      </figure>
+    </div>
+
+    <div class="vids rv d1">
+      <a class="vidlink" href="https://lnkd.in/p/gSJHXQ9w" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 8.6 15.4 12l-5.2 3.4z" fill="currentColor"/></svg>
+        <span>The IIT Delhi hackathon<em>Video on LinkedIn</em></span>
+      </a>
+      <a class="vidlink" href="https://lnkd.in/p/gvuKvJxd" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 8.6 15.4 12l-5.2 3.4z" fill="currentColor"/></svg>
+        <span>A Power BI dashboard, walked through<em>Video on LinkedIn</em></span>
+      </a>
+    </div>
+
+    <p class="note">Photographs are from training sessions and public community events. Students appear only as part of a classroom, never named or identified.</p>
+  </div>
+</section>
+</div>
+<!-- /IN PERSON -->
+
 <!-- ABOUT -->
 <section class="sec" id="about">
   <div class="shell about-grid">
@@ -1102,7 +1194,7 @@ h1,h2,h3{letter-spacing:-.03em}
   var CRM_URL = "https://crm.akeeraautomations.com";
 
   /* ===== Akeera Leads ka address — custom domain lagne par sirf ye line badalni hai ===== */
-  var LEADS_URL = "https://leads.akeeraautomations.com/";
+  var LEADS_URL = "https://mapextractor-9f104.web.app/";
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.getElementById("yr").textContent = new Date().getFullYear();
